@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 
-namespace E_commerceProductCatalogs.Infrastructure;
+namespace E_commerceProductCatalogs.Infrastructure.Data;
 
 internal class ProductCatalogDbContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
 {

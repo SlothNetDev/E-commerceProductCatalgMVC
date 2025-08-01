@@ -1,4 +1,5 @@
 using E_commerceProductCatalogs.Domain;
+using E_commerceProductCatalogs.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

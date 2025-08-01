@@ -1,7 +1,7 @@
-﻿using E_commerceProductCatalogs.Domain;
+﻿using E_commerceProductCatalogs.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace E_commerceProductCatalogs.Infrastructure;
+namespace E_commerceProductCatalogs.Infrastructure.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext
 {

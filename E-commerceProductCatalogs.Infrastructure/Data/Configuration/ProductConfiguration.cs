@@ -1,4 +1,4 @@
-using E_commerceProductCatalogs.Domain;
+using E_commerceProductCatalogs.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -31,6 +31,10 @@ public class ProductConfiguration : IEntityTypeConfiguration<ProductModel>
         builder.Property(x => x.Price)
             .HasPrecision(18, 2)
             .IsRequired();
+        
+        //set main prices
+        builder.ToTable(x => 
+            x.HasCheckConstraint("CK_Price", "[Price] <= 100000"));
         
         //Stock Keeping Unit. It's a unique code used to identify and track your inventory
         builder.Property(x => x.SKU)

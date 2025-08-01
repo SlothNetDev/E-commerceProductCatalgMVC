@@ -1,4 +1,4 @@
-﻿namespace E_commerceProductCatalogs.Domain;
+﻿namespace E_commerceProductCatalogs.Domain.Entities;
 
 public class ProductModel
 {
