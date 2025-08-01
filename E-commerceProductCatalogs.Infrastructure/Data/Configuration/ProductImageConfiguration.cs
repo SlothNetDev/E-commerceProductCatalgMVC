@@ -1,4 +1,5 @@
 using E_commerceProductCatalogs.Domain;
+using E_commerceProductCatalogs.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,6 +14,9 @@ public class ProductImageConfiguration : IEntityTypeConfiguration<ProductImage>
         
         //set the key
         builder.HasKey(x => x.ProductImageId);
+        
+        builder.Property(x => x.ProductImageId)
+            .ValueGeneratedOnAdd();
         
         //set an image 
         builder.Property(x => x.ImageUrl)
