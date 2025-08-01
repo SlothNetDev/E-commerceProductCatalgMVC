@@ -18,4 +18,8 @@
       <ProjectReference Include="..\E-commerceProductCatalogs.Domain\E-commerceProductCatalogs.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Repositories\" />
+    </ItemGroup>
+
 </Project>
