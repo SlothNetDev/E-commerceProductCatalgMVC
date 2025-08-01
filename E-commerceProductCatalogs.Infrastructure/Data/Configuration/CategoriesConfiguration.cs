@@ -10,18 +10,22 @@ public class CategoriesConfiguration : IEntityTypeConfiguration<CategoryModel>
     {
         builder.ToTable("Category Table");
         
+        //set key id
         builder.HasKey(x => x.CategoryId);
         
+        //auto generate property 
         builder.Property(x => x.CategoryId)
             .ValueGeneratedOnAdd();
         
+        //max length of name of category to 120
         builder.Property(x => x.Name)
             .IsRequired()
-            .HasMaxLength(100);
-
+            .HasMaxLength(120);
+        
+        //descriotion max length to 1000
         builder.Property(x => x.Description)
             .HasMaxLength(1000);
-
+        
         builder.Property(x => x.ImageUrl)
             .HasMaxLength(2048); //generic max length of image url
         
