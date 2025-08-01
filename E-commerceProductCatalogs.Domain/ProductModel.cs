@@ -13,7 +13,7 @@ public class ProductModel
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
 
-    public Category Category { get; set; } = null!;
+    public CategoryModel Category { get; set; } = null!;
     public List<ProductImage> Images { get; set; } = new();
     public List<ProductVariant> Variants { get; set; } = new();
 }
