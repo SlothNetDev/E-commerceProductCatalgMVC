@@ -13,7 +13,7 @@ internal class ProductCatalogDbContextFactory : IDesignTimeDbContextFactory<Appl
             .AddUserSecrets<ProductCatalogDbContextFactory>() // For development secrets
             .Build(); // THIS WAS MISSING - MOST IMPORTANT FIX
 
-        var connectionString = config.GetConnectionString("CatalogDbContext");
+        var connectionString = config.GetConnectionString("EcommerceProductCatalogDB");
 
         if (string.IsNullOrEmpty(connectionString))
         {
