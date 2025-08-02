@@ -21,7 +21,7 @@ internal static class ApplicationBuilderExtension
 
         app.MapControllerRoute(
             name: "default",
-            pattern: "{controller=Home}/{action=Index}/{id?}");
+            pattern: "{controller=Categories}/{action=Index}/{id?}");
 
         return app;
     }
