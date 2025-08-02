@@ -7,4 +7,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\E-commerceProductCatalogs.Domain\E-commerceProductCatalogs.Domain.csproj" />
+    </ItemGroup>
+
 </Project>
