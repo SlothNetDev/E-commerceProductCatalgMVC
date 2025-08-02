@@ -11,7 +11,7 @@ public record UpdateCategoryRequest()
     public int CategoryId { get; init; }
     
     [StringLength(120)]
-    public string Name { get; init; } = null!;
+    public string? Name { get; init; }
     
     [StringLength(1000, ErrorMessage = "Description Cannot be longer than 1000 characters")]
     public string? Description { get; init; }
