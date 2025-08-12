@@ -34,7 +34,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<ProductModel>
         
         //set main prices
         builder.ToTable(x => 
-            x.HasCheckConstraint("CK_Price", "[Price] <= 100000"));
+            x.HasCheckConstraint("CK_Price", "[Price] <= 1000000"));
         
         //Stock Keeping Unit. It's a unique code used to identify and track your inventory
         builder.Property(x => x.SKU)
