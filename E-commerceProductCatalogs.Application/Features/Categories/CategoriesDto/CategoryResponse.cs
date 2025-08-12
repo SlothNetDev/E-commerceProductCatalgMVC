@@ -1,3 +1,4 @@
+using E_commerceProductCatalogs.Application.Features.Products.ProductDto;
 using E_commerceProductCatalogs.Domain.Entities;
 
 namespace E_commerceProductCatalogs.Application.Features.Categories.CategoriesDto;
@@ -25,7 +26,7 @@ public record CategoryResponse(
     }
 };
 
-/*/// <summary>
+/// <summary>
 /// Category Response Value with Product Response
 /// </summary>
 /// <param name="CategoryId"></param>
@@ -36,7 +37,7 @@ public record CategoryResponse(
 public record CategoryResponseWithProduct(
     int CategoryId  ,
     string Name,
-    string? Description,
-    string? ImageUrl,
-    IEnumerable<ProductResponseDto>? Products
-    );*/
+    string Description,
+    string ImageUrl,
+    List<ProductResponse> Products
+    );
