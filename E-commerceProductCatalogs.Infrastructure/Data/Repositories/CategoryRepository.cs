@@ -38,7 +38,6 @@ public class CategoryRepository(ApplicationDbContext dbContext) : ICategoryRepos
     public async Task<List<CategoryModel>> GetAllCategoryAsync()
     {
         return await dbContext.Categories
-            .Order()
             .Include(x => x.Products)
             .ToListAsync();
     }
