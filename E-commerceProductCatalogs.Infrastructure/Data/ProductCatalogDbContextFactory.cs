@@ -13,11 +13,11 @@ internal class ProductCatalogDbContextFactory : IDesignTimeDbContextFactory<Appl
             .AddUserSecrets<ProductCatalogDbContextFactory>() // For development secrets
             .Build(); // THIS WAS MISSING - MOST IMPORTANT FIX
 
-        var connectionString = config.GetConnectionString("EcommerceProductCatalogDB");
+        var connectionString = config.GetConnectionString("EcommerceDb");
 
         if (string.IsNullOrEmpty(connectionString))
         {
-            throw new InvalidOperationException("Could not find connection string 'TaskDbConnection'");
+            throw new InvalidOperationException("Could not find connection string 'EcommerceDb'");
         }
 
         var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
