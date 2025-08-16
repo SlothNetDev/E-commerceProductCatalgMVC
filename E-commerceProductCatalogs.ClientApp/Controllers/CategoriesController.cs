@@ -1,20 +1,13 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using E_commerceProductCatalogs.Application.Features.Categories.CategoriesDto;
 using E_commerceProductCatalogs.Application.Features.Categories.Commands;
 using E_commerceProductCatalogs.Application.Features.Categories.Queries;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using E_commerceProductCatalogs.Domain.Entities;
 using E_commerceProductCatalogs.Infrastructure.Data;
 using MediatR;
 
 namespace E_commerceProductCatalogs.ClientApp.Controllers
 {
-    public class CategoriesController(ApplicationDbContext context,
+      public class CategoriesController(ApplicationDbContext context,
         IMediator mediator) : Controller
     {
         // GET: Categories
@@ -27,20 +20,8 @@ namespace E_commerceProductCatalogs.ClientApp.Controllers
         // GET: Categories/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var categoryModel = await context.Categories
-                .Include(c => c.ParentCategory)
-                .FirstOrDefaultAsync(m => m.CategoryId == id);
-            if (categoryModel == null)
-            {
-                return NotFound();
-            }
-
-            return View(categoryModel);
+            var result = await mediator.Send(new GetByIdCategoryQuery(id.Value));
+            return View(result.Data);
         }
 
         // GET: Categories/Create
@@ -68,18 +49,18 @@ namespace E_commerceProductCatalogs.ClientApp.Controllers
         // GET: Categories/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
+            var result = await mediator.Send(new GetByIdCategoryQuery(id.Value));
+            if (!result.Success)
                 return NotFound();
-            }
 
-            var categoryModel = await context.Categories.FindAsync(id);
-            if (categoryModel == null)
+            var update = new UpdateCategoryRequest
             {
-                return NotFound();
-            }
-            ViewData["ParentCategoryId"] = new SelectList(context.Categories, "CategoryId", "Name", categoryModel.ParentCategoryId);
-            return View(categoryModel);
+                CategoryId = result.Data.CategoryId,
+                Name = result.Data.Name,
+                Description = result.Data.Description,
+                ImageUrl = result.Data.ImageUrl
+            };
+            return View(update);
         }
 
         // POST: Categories/Edit/5
@@ -87,54 +68,26 @@ namespace E_commerceProductCatalogs.ClientApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CategoryId,Name,Description,ImageUrl,ParentCategoryId")] CategoryModel categoryModel)
+        public async Task<IActionResult> Edit(UpdateCategoryRequest request)
         {
-            if (id != categoryModel.CategoryId)
-            {
-                return NotFound();
-            }
-
             if (ModelState.IsValid)
             {
-                try
-                {
-                    context.Update(categoryModel);
-                    await context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CategoryModelExists(categoryModel.CategoryId))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
+                await mediator.Send(new UpdateCategoryCommand(request));
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["ParentCategoryId"] = new SelectList(context.Categories, "CategoryId", "Name", categoryModel.ParentCategoryId);
-            return View(categoryModel);
+            return View(request);
         }
 
         // GET: Categories/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
         {
-            if (id == null)
+            var result = await mediator.Send(new GetByIdCategoryQuery(id));
+            if (!result.Success)
             {
                 return NotFound();
             }
-
-            var categoryModel = await context.Categories
-                .Include(c => c.ParentCategory)
-                .FirstOrDefaultAsync(m => m.CategoryId == id);
-            if (categoryModel == null)
-            {
-                return NotFound();
-            }
-
-            return View(categoryModel);
+            return View(result.Data);
         }
 
         // POST: Categories/Delete/5
@@ -142,13 +95,7 @@ namespace E_commerceProductCatalogs.ClientApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var categoryModel = await context.Categories.FindAsync(id);
-            if (categoryModel != null)
-            {
-                context.Categories.Remove(categoryModel);
-            }
-
-            await context.SaveChangesAsync();
+            var result =  await mediator.Send(new DeleteCategoryCommand(id));
             return RedirectToAction(nameof(Index));
         }
 
