@@ -17,6 +17,11 @@ public class GetByIdCategoryQueryHandler(ILogger<CreateCategoryCommandHandler> l
         
         try
         {
+            if (request.id == 0 || request.id < 0)
+            {
+                return ResponseType<CategoryResponse>.Fail(
+                    "Id must be greater than or equal to zero, Id Don't exist");
+            }
             var category = await dbContext.GetByIdAsync(request.id);
             /*logger.LogInformation("Successfully Get task {categoryId}", userDomain.UserId);*/
 
