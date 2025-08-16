@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace E_commerceProductCatalogs.Infrastructure.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
     public virtual DbSet<CategoryModel> Categories { get; set; }
     public virtual DbSet<ProductModel> Products { get; set; }
     public virtual DbSet<ProductImage> ProductImages { get; set; }
     public virtual DbSet<ProductVariant> ProductVariants { get; set; }
-
+    
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
