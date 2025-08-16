@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using E_commerceProductCatalogs.Application.Features.Categories.CategoriesDto;
+using E_commerceProductCatalogs.Application.Features.Categories.Commands;
 using E_commerceProductCatalogs.Application.Features.Categories.Queries;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -42,9 +44,9 @@ namespace E_commerceProductCatalogs.ClientApp.Controllers
         }
 
         // GET: Categories/Create
+        [HttpGet]
         public IActionResult Create()
         {
-            ViewData["ParentCategoryId"] = new SelectList(context.Categories, "CategoryId", "Name");
             return View();
         }
 
@@ -53,16 +55,14 @@ namespace E_commerceProductCatalogs.ClientApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CategoryId,Name,Description,ImageUrl,ParentCategoryId")] CategoryModel categoryModel)
+        public async Task<IActionResult> Create(CreateCategoryRequest request)
         {
             if (ModelState.IsValid)
             {
-                context.Add(categoryModel);
-                await context.SaveChangesAsync();
+                var result = await mediator.Send(new CreateCategoryCommand(request));
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["ParentCategoryId"] = new SelectList(context.Categories, "CategoryId", "Name", categoryModel.ParentCategoryId);
-            return View(categoryModel);
+            return View(request);
         }
 
         // GET: Categories/Edit/5
