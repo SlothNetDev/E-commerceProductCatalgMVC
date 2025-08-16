@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace E_commerceProductCatalogs.Application.Features.Categories.Queries;
 
-public record GetAllCategoriesQuery : IRequest<List<CategoryResponseWithProduct>>, IRequest<ResponseType<List<CategoryResponseWithProduct>>>;
+public record GetAllCategoriesQuery : IRequest<ResponseType<List<CategoryResponseWithProduct>>>;
 
 public class GetAllCategoriesQueryHandler(ILogger<CreateCategoryCommandHandler> logger,
     ICategoryRepository dbContext) : IRequestHandler<GetAllCategoriesQuery, ResponseType<List<CategoryResponseWithProduct>>>
