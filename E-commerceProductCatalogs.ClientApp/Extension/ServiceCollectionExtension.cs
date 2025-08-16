@@ -1,4 +1,5 @@
 using E_commerceProductCatalogs.Application.Features.Categories.Commands;
+using E_commerceProductCatalogs.Application.Features.Categories.Queries;
 using E_commerceProductCatalogs.Domain.IRepository;
 using E_commerceProductCatalogs.Infrastructure.Data;
 using E_commerceProductCatalogs.Infrastructure.Data.Repositories;
@@ -27,7 +28,7 @@ public static class ServiceCollectionExtension
             else
             {
                 Console.WriteLine("Using SQL Server for Production");
-                options.UseSqlServer(configuration.GetConnectionString("EcommerceProductCatalogDB"));
+                options.UseSqlServer(configuration.GetConnectionString("EcommerceDb"));
             }
         });
         
@@ -42,7 +43,7 @@ public static class ServiceCollectionExtension
             
             #region Category Commands
             x.RegisterServicesFromAssembly(typeof(CreateCategoryCommand).Assembly);
-            /*x.RegisterServicesFromAssembly(typeof(GetAllCategoriesQuery).Assembly);*/
+            x.RegisterServicesFromAssembly(typeof(GetAllCategoriesQuery).Assembly);
             x.RegisterServicesFromAssembly(typeof(UpdateCategoryCommand).Assembly);
             x.RegisterServicesFromAssembly(typeof(DeleteCategoryCommand).Assembly);
             /*x.RegisterServicesFromAssembly(typeof(GetByIdCategoriesQuery).Assembly);*/
